@@ -1,3 +1,4 @@
+/* Validates two dice values and supplies their sum and printable representation. */
 package com.chess.random;
 
 public record DiceRoll(int die1, int die2) {

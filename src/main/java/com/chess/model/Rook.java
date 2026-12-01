@@ -1,3 +1,4 @@
+/* Checks rook captures along files or ranks and moves up or down according to the coin toss. */
 package com.chess.model;
 
 import com.chess.random.CoinSide;

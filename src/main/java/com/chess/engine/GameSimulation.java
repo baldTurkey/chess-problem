@@ -1,3 +1,4 @@
+/* Plays rounds using injected coin flips and dice rolls, recording moves until capture or survival. */
 package com.chess.engine;
 
 import com.chess.model.Board;

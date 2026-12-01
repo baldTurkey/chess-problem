@@ -1,3 +1,4 @@
+/* Holds the rook and bishop and delegates capture checks to each piece. */
 package com.chess.model;
 
 import java.util.List;

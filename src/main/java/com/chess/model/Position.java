@@ -1,3 +1,4 @@
+/* Converts chess coordinates, checks alignment, and returns new positions for wraparound moves. */
 package com.chess.model;
 
 import java.util.Objects;

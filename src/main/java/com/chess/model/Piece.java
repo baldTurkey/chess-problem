@@ -1,3 +1,4 @@
+/* Provides shared color and position accessors and requires each piece to implement capture checks. */
 package com.chess.model;
 
 import java.util.Objects;

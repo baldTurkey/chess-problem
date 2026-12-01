@@ -1,3 +1,4 @@
+/* Defines bishop capture using diagonal alignment with a target. */
 package com.chess.model;
 
 import java.util.Objects;

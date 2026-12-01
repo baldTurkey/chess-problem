@@ -1,8 +1,10 @@
+/* Runs one game by default, or prints aggregated results for 100,000 games with --summary. */
 package com.chess;
 
 import com.chess.engine.GameResult;
 import com.chess.engine.GameSimulation;
 import com.chess.engine.RoundRecord;
+import com.chess.engine.WinRateAnalyzer;
 import com.chess.model.Bishop;
 import com.chess.model.Board;
 import com.chess.model.Color;
@@ -21,6 +23,20 @@ public class Main {
         Random random = new Random();
         CoinFlipper coinFlipper = () -> random.nextBoolean() ? CoinSide.HEADS : CoinSide.TAILS;
         DiceRoller diceRoller = () -> new DiceRoll(random.nextInt(6) + 1, random.nextInt(6) + 1);
+
+        if (args.length == 1 && args[0].equals("--summary")) {
+            WinRateAnalyzer.Summary summary = WinRateAnalyzer.analyze(100_000, TOTAL_ROUNDS, coinFlipper, diceRoller);
+            System.out.printf("Simulations: %,d%n", summary.simulations());
+            System.out.printf("Rook survival rate: %.2f%%%n", summary.rookSurvivalRate());
+            System.out.printf("Bishop win rate: %.2f%%%n", summary.bishopWinRate());
+            System.out.println("Average capture round: " + (summary.averageCaptureRound().isPresent()
+                    ? String.format("%.2f", summary.averageCaptureRound().getAsDouble()) : "N/A (no captures)"));
+            return;
+        }
+        if (args.length != 0) {
+            System.err.println("Usage: java -cp target/classes com.chess.Main [--summary]");
+            return;
+        }
 
         Rook blackRook = new Rook(Color.BLACK, Position.fromAlgebraic("h1"));
         Bishop whiteBishop = new Bishop(Color.WHITE, Position.fromAlgebraic("c3"));

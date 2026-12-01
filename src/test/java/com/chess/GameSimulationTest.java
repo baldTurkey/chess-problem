@@ -1,7 +1,9 @@
+/* Tests board movement, capture rules, game outcomes, and deterministic analyzer summaries. */
 package com.chess;
 
 import com.chess.engine.GameResult;
 import com.chess.engine.GameSimulation;
+import com.chess.engine.WinRateAnalyzer;
 import com.chess.model.Bishop;
 import com.chess.model.Rook;
 import com.chess.model.Board;
@@ -14,10 +16,42 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Queue;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameSimulationTest {
+
+    @Test
+    void analyzerReportsMixedOutcomesAndAverageCaptureRound() {
+        AtomicInteger rollCount = new AtomicInteger();
+        WinRateAnalyzer.Summary summary = WinRateAnalyzer.analyze(4, 1, () -> CoinSide.HEADS,
+                () -> rollCount.getAndIncrement() % 2 == 0 ? new DiceRoll(3, 4) : new DiceRoll(4, 4));
+
+        assertEquals(4, summary.simulations());
+        assertEquals(2, summary.bishopWins());
+        assertEquals(50.0, summary.rookSurvivalRate());
+        assertEquals(50.0, summary.bishopWinRate());
+        assertEquals(1.0, summary.averageCaptureRound().orElseThrow());
+    }
+
+    @Test
+    void analyzerReportsNoCaptureAverageWhenRookAlwaysSurvives() {
+        WinRateAnalyzer.Summary summary = WinRateAnalyzer.analyze(3, 15, () -> CoinSide.HEADS,
+                () -> new DiceRoll(4, 4));
+
+        assertEquals(100.0, summary.rookSurvivalRate());
+        assertEquals(0.0, summary.bishopWinRate());
+        assertTrue(summary.averageCaptureRound().isEmpty());
+    }
+
+    @Test
+    void analyzerRejectsInvalidCounts() {
+        assertThrows(IllegalArgumentException.class,
+                () -> WinRateAnalyzer.analyze(0, 15, () -> CoinSide.HEADS, () -> new DiceRoll(4, 4)));
+        assertThrows(IllegalArgumentException.class,
+                () -> WinRateAnalyzer.analyze(1, 0, () -> CoinSide.HEADS, () -> new DiceRoll(4, 4)));
+    }
 
     @Test
     void positionWrapsAcrossBoardEdges() {

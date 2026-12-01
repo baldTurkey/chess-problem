@@ -1,3 +1,4 @@
+/* Stores a round number, coin toss, dice roll, resulting rook position, and capture status. */
 package com.chess.engine;
 
 import com.chess.model.Position;
