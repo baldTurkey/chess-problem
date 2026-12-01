@@ -1,0 +1,14 @@
+com\chess\engine\GameSimulation.class
+com\chess\model\Color.class
+com\chess\model\Position.class
+com\chess\engine\RoundRecord.class
+com\chess\model\Piece.class
+com\chess\Main.class
+com\chess\model\Board.class
+com\chess\random\DiceRoller.class
+com\chess\model\Bishop.class
+com\chess\engine\GameResult.class
+com\chess\model\Rook.class
+com\chess\random\CoinFlipper.class
+com\chess\random\CoinSide.class
+com\chess\random\DiceRoll.class
